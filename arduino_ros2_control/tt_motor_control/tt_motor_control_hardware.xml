@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<library path="tt_motor_system">
+  <class
+    name="tt_motor_control/TTMotorSystem"
+    type="tt_motor_control::TTMotorSystem"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>Two-channel serial hardware interface for an Arduino Uno and L298N.</description>
+  </class>
+</library>
