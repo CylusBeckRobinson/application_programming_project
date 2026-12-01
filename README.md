@@ -7,7 +7,7 @@ Software.
 For this project, you will also need to have Ubuntu and ROS2 installed and working on your laptop. Below is a link to the instructions to install Ubuntu and ROS2. 
 Ubuntu: https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/ 
 
-ROS2: 
+ROS2: https://docs.ros.org/en/lyrical/index.html 
 
 This project requires a lot of different packages to run. Below This is what to paste for launching things.
 
