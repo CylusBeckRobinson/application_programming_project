@@ -10,23 +10,6 @@
   Encoder assumption: 576 quadrature counts per OUTPUT-shaft revolution.
   Verify this experimentally before relying on absolute position values.
 
-  Arduino Nano pin assignment:
-    Motor 1 / DRV8833 channel A:
-      AIN1 D9 (PWM), AIN2 D8
-      Encoder A D2, Encoder B D4
-    Motor 2 / DRV8833 channel B:
-      BIN1 D10 (PWM), BIN2 D12
-      Encoder A D3, Encoder B D5
-    DRV8833 nSLEEP D7
-
-  DRV8833 wiring:
-    AOUT1/AOUT2 -> motor 1 terminals
-    BOUT1/BOUT2 -> motor 2 terminals
-    VM -> external motor supply (within the driver's specified range)
-    GND -> motor-supply ground AND Arduino GND
-    nSLEEP -> Nano D7
-    AIN1/AIN2/BIN1/BIN2 -> pins listed above
-
   The two input pins for each bridge are driven as sign + PWM. At zero command,
   both inputs are low (coast). The driver is held asleep until a position
   command arrives and is put back to sleep on stop/watchdog timeout.
