@@ -37,7 +37,6 @@ Electronic components - Bench power supply, Arduino Nano, Adafruit DRV8833 Motor
 Wiring diagram:
 <img width="1758" height="1190" alt="image" src="https://github.com/user-attachments/assets/ec88ed84-f820-48e7-a884-fc9dbd3ce693" />
 
-Non-electronic components -
-
+Non-electronic components - 
 The links and wooden stand were made from a sheet of 1/4 inch plywood 12x24 inches.
 Fasteners required: 4 M3x30mm screws, 4 M3 nuts, 2 M2x20mm screws and 2 M2 nuts (wire was used for our prototype instead of M2 screws because we could not find screws long enough).
