@@ -1,0 +1,39 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - motor1_joint
+      - motor2_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    interpolate_from_desired_state: false
+
+    constraints:
+      stopped_velocity_tolerance: 0.25
+      goal_time: 10.0
+      motor1_joint:
+        trajectory: 0.35
+        goal: 0.2
+      motor2_joint:
+        trajectory: 0.35
+        goal: 0.20
+# Position tracking error is the trajectory to reach goal over time
+# The goal is the error allowed for how off the final position is

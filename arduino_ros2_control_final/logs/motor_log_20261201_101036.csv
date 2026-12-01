@@ -1,0 +1,1 @@
+timestamp_utc,elapsed_s,joint1_name,joint1_position_rad,joint1_velocity_rad_s,joint1_acceleration_rad_s2,joint1_effort,joint2_name,joint2_position_rad,joint2_velocity_rad_s,joint2_acceleration_rad_s2,joint2_effort

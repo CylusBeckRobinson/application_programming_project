@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="tt_motor_robot">
+
+  <xacro:arg name="serial_port" default="/dev/ttyUSB0"/>
+  <xacro:arg name="baud_rate" default="115200"/>
+  <xacro:arg name="counts_per_revolution" default="576"/>
+
+  <!-- EDIT THESE LIMITS to match the mechanical travel of your actual assembly. -->
+  <xacro:property name="joint_min" value="-1.57079632679"/>
+  <xacro:property name="joint_max" value="1.57079632679"/>
+  <xacro:property name="max_velocity" value="1.0"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.18 0.12 0.04"/></geometry>
+      <material name="dark"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+
+  <link name="motor1_link">
+    <visual>
+      <origin xyz="0 0 0.025"/>
+      <geometry><cylinder radius="0.025" length="0.05"/></geometry>
+      <material name="blue"><color rgba="0.1 0.3 0.8 1"/></material>
+    </visual>
+  </link>
+
+  <link name="motor2_link">
+    <visual>
+      <origin xyz="0 0 0.025"/>
+      <geometry><cylinder radius="0.025" length="0.05"/></geometry>
+      <material name="orange"><color rgba="0.9 0.4 0.1 1"/></material>
+    </visual>
+  </link>
+
+  <joint name="motor1_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="motor1_link"/>
+    <origin xyz="-0.045 0 0.025" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${joint_min}" upper="${joint_max}" effort="1.0" velocity="${max_velocity}"/>
+  </joint>
+
+  <joint name="motor2_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="motor2_link"/>
+    <origin xyz="0.045 0 0.025" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${joint_min}" upper="${joint_max}" effort="1.0" velocity="${max_velocity}"/>
+  </joint>
+
+  <ros2_control name="TTMotorSystem" type="system">
+    <hardware>
+      <plugin>tt_motor_control/TTMotorSystem</plugin>
+      <param name="serial_port">$(arg serial_port)</param>
+      <param name="baud_rate">$(arg baud_rate)</param>
+      <param name="counts_per_revolution">$(arg counts_per_revolution)</param>
+      <param name="motor1_min">${joint_min}</param>
+      <param name="motor1_max">${joint_max}</param>
+      <param name="motor2_min">${joint_min}</param>
+      <param name="motor2_max">${joint_max}</param>
+    </hardware>
+
+    <joint name="motor1_joint">
+      <command_interface name="position">
+        <param name="min">${joint_min}</param>
+        <param name="max">${joint_max}</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="motor2_joint">
+      <command_interface name="position">
+        <param name="min">${joint_min}</param>
+        <param name="max">${joint_max}</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>
