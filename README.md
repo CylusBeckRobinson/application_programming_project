@@ -1,7 +1,7 @@
 ## Link to Presentation: 
 https://docs.google.com/presentation/d/1CdJlIOiw46ZdqEkNWFyErDxgaOfHe7BlIRZRfvFlQBY/edit?slide=id.h4f9ed596d4485dc2_1_83#slide=id.h4f9ed596d4485dc2_1_83  
 
-This project will allow the user to detect and determine were random jerk's in a robotic leg are from. This project is made up of a simple leg modeled off of the OSL robotic leg and the accompanying software. Below the the instructions for the software and the hardware. 
+This project will allow the user to detect and determine where random jerk's in a robotic leg are from. This project is made up of a simple leg modeled off of the OSL robotic leg and the accompanying software. Below the the instructions for setting up the software and the hardware. 
 
 ## Software:
 
