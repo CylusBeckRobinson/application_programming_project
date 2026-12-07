@@ -1,16 +1,14 @@
-##Link to Presentation: 
+## Link to Presentation: 
 https://docs.google.com/presentation/d/1CdJlIOiw46ZdqEkNWFyErDxgaOfHe7BlIRZRfvFlQBY/edit?slide=id.h4f9ed596d4485dc2_1_83#slide=id.h4f9ed596d4485dc2_1_83  
 
 This project will allow the user to detect and determine were random jerk's in a robotic leg are from. This project is made up of a simple leg modeled off of the OSL robotic leg and the accompanying software. Below the the instructions for the software and the hardware. 
 
-##Software:
+## Software:
 
 For this project, you will also need to have Ubuntu and ROS2 installed and working on your laptop. Below is a link to the instructions to install Ubuntu and ROS2. 
 Ubuntu: https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/ 
 
 ROS2: https://docs.ros.org/en/lyrical/index.html 
-
-## Running everything
 
 # TT Motor Control — simulated two-motor ROS 2 system
 
@@ -98,7 +96,7 @@ ros2 launch tt_motor_control robot.launch.py natural_frequency:=5.0 damping_rati
 The simulation estimates the properties of a 1:48 ratio TT encododer motor, in which the standard values are able to be edited by following
 the format above. 
 
-##Hardware:
+## Hardware:
 Electronic components - Bench power supply, Arduino Nano, Adafruit DRV8833 Motor Driver Breakout Board, 2 SazkJere TT Encoder Motors from Amazon. Assorted wires and prototype PCB.
 
 Wiring diagram:
