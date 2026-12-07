@@ -16,7 +16,7 @@ ROS2: https://docs.ros.org/en/lyrical/index.html
 This package removes the previous non-working arduino interface to the physical motors and instead simulates input.
 
 # Build
-This is the build the package into your setup
+This builds the package into your setup
 ```bash
 source /opt/ros/kilted/setup.bash
 cd ~/ros2_control_ws
