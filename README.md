@@ -68,7 +68,7 @@ ros2 run tt_motor_control trajectory.py
 ```
 
 To edit the waypoints, simply open trajectory.py and edit the points of WAYPOINTS_1, 2 or 3.
-Times are absolute elapsed times from the start of the trajectory and must be strictly increasing. Positions are in radians and are checked against the URDF travel range. Example:
+Times are absolute elapsed times from the start of the trajectory and must be strictly increasing. Positions are in radians and are checked against the URDF travel range. Example of what the waypoints look like in trajectory.py (except for sinusoidal input).
 
 ```python
 WAYPOINTS = [
