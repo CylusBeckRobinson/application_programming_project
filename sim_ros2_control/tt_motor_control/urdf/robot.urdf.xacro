@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="tt_motor_robot">
+
+  <!-- Simulation parameters -->
+  <xacro:arg name="natural_frequency" default="5.0"/>
+  <xacro:arg name="damping_ratio" default="0.8"/>
+  <xacro:arg name="sim_max_velocity" default="1.5"/>
+  <xacro:arg name="sim_max_acceleration" default="8.0"/>
+
+  <!-- Joint-specific position limits, in radians -->
+  <xacro:property name="motor1_min" value="-0.45"/>
+  <xacro:property name="motor1_max" value="2.25"/>
+
+  <xacro:property name="motor2_min" value="0.0"/>
+  <xacro:property name="motor2_max" value="2.40"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.18 0.12 0.04"/>
+      </geometry>
+      <material name="dark">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="motor1_link">
+    <visual>
+      <origin xyz="0 0 0.025"/>
+      <geometry>
+        <cylinder radius="0.025" length="0.05"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.1 0.3 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="motor2_link">
+    <visual>
+      <origin xyz="0 0 0.025"/>
+      <geometry>
+        <cylinder radius="0.025" length="0.05"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="0.9 0.4 0.1 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Motor 1 joint -->
+  <joint name="motor1_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="motor1_link"/>
+    <origin xyz="-0.045 0 0.025" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+
+    <limit
+      lower="${motor1_min}"
+      upper="${motor1_max}"
+      effort="1.0"
+      velocity="$(arg sim_max_velocity)"/>
+  </joint>
+
+  <!-- Motor 2 joint -->
+  <joint name="motor2_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="motor2_link"/>
+    <origin xyz="0.045 0 0.025" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+
+    <limit
+      lower="${motor2_min}"
+      upper="${motor2_max}"
+      effort="1.0"
+      velocity="$(arg sim_max_velocity)"/>
+  </joint>
+
+  <!-- ros2_control simulated hardware -->
+  <ros2_control name="TTMotorSystem" type="system">
+
+    <hardware>
+      <plugin>tt_motor_control/TTMotorSystem</plugin>
+
+      <!-- Position limits passed to the C++ simulation -->
+      <param name="motor1_min">${motor1_min}</param>
+      <param name="motor1_max">${motor1_max}</param>
+
+      <param name="motor2_min">${motor2_min}</param>
+      <param name="motor2_max">${motor2_max}</param>
+
+      <!-- Simulation dynamics -->
+      <param name="natural_frequency">$(arg natural_frequency)</param>
+      <param name="damping_ratio">$(arg damping_ratio)</param>
+      <param name="max_velocity">$(arg sim_max_velocity)</param>
+      <param name="max_acceleration">$(arg sim_max_acceleration)</param>
+    </hardware>
+
+    <joint name="motor1_joint">
+      <command_interface name="position">
+        <param name="min">${motor1_min}</param>
+        <param name="max">${motor1_max}</param>
+      </command_interface>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="motor2_joint">
+      <command_interface name="position">
+        <param name="min">${motor2_min}</param>
+        <param name="max">${motor2_max}</param>
+      </command_interface>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+  </ros2_control>
+
+</robot>
